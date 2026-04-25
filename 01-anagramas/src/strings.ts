@@ -3,11 +3,12 @@
  * Agrupa la lista de strings por aquellos que son anagramas entre sí
  * 
  * Se considera que 2 strings A y B son anagramas si los caracteres de B pueden reorganizarse
- * sin añadir o quitar caracteres para convertirse en un string igual a A.
+ * sin añadir o quitar caracteres para convertirse en un string igual a A. No se distinguirá de 
+ * mayúsculas o minúsculas para este concepto de anagrama.
  * 
  * Para agrupar se utiliza como clave el string ordenado alfabéticamente
- * @param wordList La lista de strings, los strings deben componerse únicamente de caracteres Unicode 
- * UTF16 (No se admiten emojis o caracteres que requieran UTF32 para su representación).
+ * @param wordList La lista de strings, los strings deben componerse únicamente de caracteres
+ * correspondientes a las letras del alfabeto inglés [a-zA-Z], sin variaciones de Unicode.
  * @returns Una lista de strings con los strings agrupados entre aquellos que son anagramas entre sí,
  * Se devuelven en el orden en que aparecen en `wordList`
  */
@@ -43,14 +44,15 @@ export function getAggregationKey(word: string): string {
 /**
  * Convierte un string en una lista de los caracteres que lo componen
  * 
- * @param word string, se requiere que los caracteres que componen este string no necesiten de UTF32 para su representación
+ * @param word string, se requiere que los caracteres que componen este string 
+ * sean letras del alfabeto inglés.
  * @returns una lista de strings de lenght 1 de los caracteres que componen a `word`
  */
 export function stringToCharList(word: string): string[] {
     const charArray: string[] = Array.from({length: word.length})
 
     for(let i = 0; i < word.length; ++i){
-        charArray[i] = word.charAt(i);
+        charArray[i] = word.charAt(i).toLowerCase();
     }
 
     return charArray;
