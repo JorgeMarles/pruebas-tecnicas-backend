@@ -17,6 +17,18 @@ describe('groupAnagrams', () => {
         ]);
     });
 
+    test('debe agrupar correctamente palabras sin distinción de mayúscula o minúscula', () => {
+        const input = ["anA", "ANA", "ana", "aNa", "AnB"]
+        const result = groupAnagrams(input)
+
+        expect(result.length).toBe(2)
+
+        expect(result).toEqual([
+            ["anA", "ANA", "ana", "aNa"],
+            ["AnB"]
+        ])
+    });
+
     test('debe devolver un arreglo vacío si la entrada está vacía', () => {
         const input: string[] = [];
         const result = groupAnagrams(input);
