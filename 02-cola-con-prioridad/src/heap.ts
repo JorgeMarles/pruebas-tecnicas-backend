@@ -18,8 +18,12 @@ export default class Heap<T extends {}> {
      * @param cmp Comparador entre 2 elmentos `T` `a` y `b` para determinar su orden dentro del Heap, debe
      * retornar `true` si `a` debe ir antes que `b` en el orden del heap
      * 
-     * IMPORTANTE: `cmp` debe implementar TODO el proceso de ordenamiento y desempate entre `a` y `b`, es decir
-     * NO se garantiza mantener el orden de inserción para 2 elementos 'iguales' ante `cmp`
+     * IMPORTANTE: El Heap inherentemente NO garantiza mantener el orden de inserción para 2 elementos que 
+     * se consideren 'iguales'. Es por esto que a la hora de implementar `cmp`, hay que tener en cuenta lo siguiente
+     * 
+     * Sean `a` y `b` 2 elementos de tipo `T`, se debe cumplir que:
+     * 
+     * `cmp(a,b) != cmp(b,a)`
      */
     constructor(cmp: ComparatorFn<T>) {
         this.comparator = cmp;
